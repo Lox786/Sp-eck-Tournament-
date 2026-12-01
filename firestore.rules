@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn()
+        && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        && get(/databases/$(database)/documents/admins/$(request.auth.uid)).data.enabled == true;
+    }
+
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      // Create/update admin records only manually in Firebase Console.
+      allow write: if false;
+    }
+
+    match /players/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['name','uid','updatedAt'])
+        && request.resource.data.name is string
+        && request.resource.data.name.size() > 0
+        && request.resource.data.name.size() <= 40
+        && request.resource.data.uid is string
+        && request.resource.data.uid.size() > 0
+        && request.resource.data.uid.size() <= 24;
+      allow delete: if false;
+    }
+
+    match /tournaments/{tournamentId} {
+      allow read: if true;
+      allow create: if isAdmin()
+        && request.resource.data.keys().hasOnly(['title','mode','entryType','fee','prize','matchAt','slots','joined','createdAt','createdBy'])
+        && request.resource.data.title is string
+        && request.resource.data.title.size() > 0
+        && request.resource.data.mode in ['Solo','Duo','Squad']
+        && request.resource.data.entryType in ['Free','Paid']
+        && request.resource.data.fee is number
+        && request.resource.data.prize is number
+        && request.resource.data.slots is int
+        && request.resource.data.slots >= 2
+        && request.resource.data.joined == 0
+        && request.resource.data.createdBy == request.auth.uid;
+      allow update, delete: if isAdmin();
+
+      match /registrations/{playerId} {
+        allow read: if signedIn() && (request.auth.uid == playerId || isAdmin());
+        allow create: if signedIn()
+          && request.auth.uid == playerId
+          && get(/databases/$(database)/documents/tournaments/$(tournamentId)).data.entryType == 'Free'
+          && request.resource.data.keys().hasOnly(['uid','playerName','gameUid','createdAt'])
+          && request.resource.data.uid == request.auth.uid
+          && request.resource.data.playerName is string
+          && request.resource.data.gameUid is string
+          && !exists(/databases/$(database)/documents/tournaments/$(tournamentId)/registrations/$(playerId));
+        allow update, delete: if isAdmin();
+      }
+    }
+  }
+}

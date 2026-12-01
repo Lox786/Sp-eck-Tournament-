@@ -1,0 +1,10 @@
+{
+  "name": "Sp!eck Tournament",
+  "short_name": "Sp!eck",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0d10",
+  "theme_color": "#101114",
+  "description": "Free Fire tournament platform"
+}
