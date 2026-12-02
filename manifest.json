@@ -1,4 +1,3 @@
-
 {
   "id": "./",
   "name": "Sp!eck Tournament",
@@ -27,5 +26,10 @@
       "type": "image/png",
       "purpose": "maskable"
     }
+  ],
+  "categories": [
+    "entertainment",
+    "games",
+    "sports"
   ]
 }
