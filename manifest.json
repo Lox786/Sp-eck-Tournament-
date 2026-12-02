@@ -3,10 +3,6 @@
   "name": "Sp!eck Tournament",
   "short_name": "Sp!eck",
   "description": "Play, Compete and Win - Free Fire Tournament Platform",
-  "categories": [
-  "games",
-  "sports"
-],
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
@@ -31,3 +27,9 @@
       "purpose": "maskable"
     }
   ],
+  "categories": [
+    "entertainment",
+    "games",
+    "sports"
+  ]
+}
