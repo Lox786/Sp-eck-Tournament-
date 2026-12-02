@@ -1,5 +1,5 @@
 // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
+window.FIREBASE_CONFIG = {
   apiKey: "AIzaSyBZQGpb30YmIXu9PPlXx0RtAMikWUVHi3Q",
   authDomain: "sp-ck-tournament.firebaseapp.com",
   projectId: "sp-ck-tournament",
