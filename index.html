@@ -58,4 +58,20 @@ async function createTournament(){if(!isAdmin)return alert("Admin access require
 async function renderAdminRegs(){if(!isAdmin)return;let lines=[];for(let t of tournaments){let s=await db.collection("tournaments").doc(t.id).collection("registrations").get();s.forEach(d=>{let r=d.data();lines.push(`${esc(t.title)} — ${esc(r.playerName)} (UID ${esc(r.gameUid)})`)})}$("adminRegs").innerHTML=lines.length?lines.map(x=>`<p>${x}</p>`).join(""):"No registrations yet."}
 const origRefreshAdmin=refreshAdmin;refreshAdmin=function(){origRefreshAdmin();if(isAdmin&&db)renderAdminRegs().catch(()=>{});};
 initFirebase();
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(reg => console.log("PWA Service Worker Active", reg))
+      .catch(err => console.error("PWA Error:", err));
+  });
+}
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./sw.js")
+      .then(reg => console.log("PWA Service Worker Active", reg))
+      .catch(err => console.error("PWA Error:", err));
+  });
+}
 </script></body></html>
